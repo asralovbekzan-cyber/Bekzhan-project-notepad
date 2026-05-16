@@ -1,0 +1,6 @@
+cmake-build-debug/
+build/
+*.o
+*.exe
+*.out
+.DS_Store
