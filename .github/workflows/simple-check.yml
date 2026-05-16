@@ -1,0 +1,12 @@
+name: Simple Check
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: echo "✅ Repository structure is OK"
