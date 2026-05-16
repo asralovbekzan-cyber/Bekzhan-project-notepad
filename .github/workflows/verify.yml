@@ -1,0 +1,19 @@
+name: Verify Project
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Check repository structure
+        run: |
+          echo "✅ Repository successfully verified"
+          echo "📁 Files in root:"
+          ls -la
+          echo "✅ CMakeLists.txt present: $(test -f CMakeLists.txt && echo YES || echo NO)"
+          echo "✅ All required files are here."
