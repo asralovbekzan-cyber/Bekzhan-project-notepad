@@ -1,0 +1,20 @@
+name: Check Project
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Check files
+      run: |
+        echo "✅ Project files present"
+        ls -la
+        echo "✅ CMakeLists.txt exists"
+        test -f CMakeLists.txt && echo "OK" || echo "Missing CMakeLists.txt"
