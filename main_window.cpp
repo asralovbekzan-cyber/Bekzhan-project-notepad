@@ -1,4 +1,5 @@
 #include "main_window.h"
+#include "spell_checker.h"
 
 #include "notepad_exception.h"
 #include "ui_find_replace_dialog.h"
@@ -197,6 +198,10 @@ void main_window::setup_tools_menu()
     const auto* action_word_freq = tools_menu->addAction("Word Frequency...");
     connect(action_word_freq, &QAction::triggered, this, [this] {
         show_word_frequency();
+    });
+    const auto* action_spell = tools_menu->addAction("Check Spelling...");
+    connect(action_spell, &QAction::triggered, this, [this] {
+        check_spelling();
     });
 }
 
@@ -421,4 +426,30 @@ void main_window::show_word_frequency()
     ui.frequency_table->horizontalHeader()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
 
     dialog->exec();
+}
+
+void main_window::check_spelling()
+{
+    spell_checker checker;
+    const QString text = editor->toPlainText();
+    QRegularExpression word_re("\\b[a-zA-Z]+\\b");
+    auto it = word_re.globalMatch(text);
+    int errors = 0;
+    while (it.hasNext()) {
+        auto match = it.next();
+        const std::string word = match.captured().toStdString();
+        if (!checker.is_correct(word)) {
+            auto c = editor->textCursor();
+            c.setPosition(match.capturedStart());
+            c.setPosition(match.capturedEnd(), QTextCursor::KeepAnchor);
+            QTextCharFormat fmt;
+            fmt.setUnderlineStyle(QTextCharFormat::SpellCheckUnderline);
+            fmt.setUnderlineColor(Qt::red);
+            c.setCharFormat(fmt);
+            ++errors;
+        }
+    }
+    QMessageBox::information(this, "Spell Check",
+        errors == 0 ? "No spelling errors found!" :
+        QString("Found %1 possibly misspelled word(s).").arg(errors));
 }

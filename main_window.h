@@ -45,6 +45,7 @@ private:
         QTextDocument::FindFlags flags = QTextDocument::FindFlags()) const;
 
     void show_word_frequency();
+    void check_spelling();
 
     QTextEdit* editor { nullptr };
     QString current_file;
