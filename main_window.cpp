@@ -308,9 +308,9 @@ void main_window::update_status_bar() const
     const auto text = editor->toPlainText();
     const int lines = text.isEmpty() ? 1 : text.count('\n') + 1;
     const int words = text.isEmpty() ? 0 : text.split(QRegularExpression("\\s+"), Qt::SkipEmptyParts).size();
-    statusBar()->showMessage(QString("Words: %1  Lines: %2").arg(words).arg(lines));
+    const int chars = text.length();
+    statusBar()->showMessage(QString("Words: %1  Lines: %2  Characters: %3").arg(words).arg(lines).arg(chars));
 }
-
 void main_window::show_find_replace_dialog()
 {
     if (!find_replace_dlg) {
