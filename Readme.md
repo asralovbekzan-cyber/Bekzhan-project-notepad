@@ -1,4 +1,4 @@
-# Notepad — OOP Practice #8
+# Notepad — Final Project
 
 A GUI text editor built with C++ and Qt 6 as part of the Object-Oriented Programming course.
 
