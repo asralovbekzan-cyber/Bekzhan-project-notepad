@@ -199,9 +199,17 @@ void main_window::setup_tools_menu()
     connect(action_word_freq, &QAction::triggered, this, [this] {
         show_word_frequency();
     });
+
     const auto* action_spell = tools_menu->addAction("Check Spelling...");
     connect(action_spell, &QAction::triggered, this, [this] {
         check_spelling();
+    });
+
+    tools_menu->addSeparator();
+
+    auto* action_theme = tools_menu->addAction("Toggle Dark Mode");
+    connect(action_theme, &QAction::triggered, this, [this] {
+        toggle_theme();
     });
 }
 
@@ -452,4 +460,22 @@ void main_window::check_spelling()
     QMessageBox::information(this, "Spell Check",
         errors == 0 ? "No spelling errors found!" :
         QString("Found %1 possibly misspelled word(s).").arg(errors));
+}
+void main_window::toggle_theme()
+{
+    is_dark_theme = !is_dark_theme;
+    if (is_dark_theme) {
+        qApp->setStyleSheet(
+            "QMainWindow, QDialog { background-color: #2b2b2b; color: #f0f0f0; }"
+            "QTextEdit { background-color: #1e1e1e; color: #f0f0f0; border: 1px solid #555; }"
+            "QMenuBar { background-color: #3c3c3c; color: #f0f0f0; }"
+            "QMenuBar::item:selected { background-color: #555; }"
+            "QMenu { background-color: #3c3c3c; color: #f0f0f0; }"
+            "QMenu::item:selected { background-color: #555; }"
+            "QToolBar { background-color: #3c3c3c; }"
+            "QStatusBar { background-color: #3c3c3c; color: #f0f0f0; }"
+        );
+    } else {
+        qApp->setStyleSheet("");
+    }
 }

@@ -46,6 +46,7 @@ private:
 
     void show_word_frequency();
     void check_spelling();
+	void toggle_theme();
 
     QTextEdit* editor { nullptr };
     QString current_file;
@@ -53,6 +54,7 @@ private:
 
     QDialog* find_replace_dlg { nullptr };
     std::unique_ptr<Ui::find_replace_dialog> find_replace_ui;
+	bool is_dark_theme { false };
 };
 
 #endif // MAIN_WINDOW_H
