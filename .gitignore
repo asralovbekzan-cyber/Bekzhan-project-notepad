@@ -4,3 +4,4 @@ build/
 *.exe
 *.out
 .DS_Store
+.idea/
