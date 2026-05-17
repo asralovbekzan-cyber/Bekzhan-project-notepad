@@ -16,6 +16,7 @@ qt_add_executable(
         notepad_exception.h
         find_replace_dialog.ui
         word_frequency_dialog.ui
+        notepad_exception.h
 )
 target_link_libraries(notepad PRIVATE Qt6::Widgets)
 
@@ -24,3 +25,9 @@ add_executable(
         test_exceptions.cpp
         notepad_exception.h
 )
+add_executable(
+        test_sort
+        test_sort.cpp
+        sort.h
+)
+file(COPY ${CMAKE_SOURCE_DIR}/data DESTINATION ${CMAKE_BINARY_DIR})

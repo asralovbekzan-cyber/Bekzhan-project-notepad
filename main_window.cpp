@@ -4,6 +4,8 @@
 #include "notepad_exception.h"
 #include "ui_find_replace_dialog.h"
 #include "ui_word_frequency_dialog.h"
+#include <QLabel>
+#include <QSpinBox>
 
 #include <QAction>
 #include <QApplication>
@@ -48,6 +50,7 @@ main_window::main_window()
     setup_format_toolbar();
     setup_search_menu();
     setup_tools_menu();
+    setup_font_size_toolbar();
 
     update_status_bar();
 }
@@ -477,5 +480,37 @@ void main_window::toggle_theme()
         );
     } else {
         qApp->setStyleSheet("");
+    }
+}
+
+void main_window::setup_font_size_toolbar()
+{
+    auto* toolbar = addToolBar("Font Size");
+
+    auto* label = new QLabel("  Size: ", this);
+    toolbar->addWidget(label);
+
+    font_size_spinbox = new QSpinBox(this);
+    font_size_spinbox->setRange(6, 72);
+    font_size_spinbox->setValue(editor->font().pointSize() > 0 ? editor->font().pointSize() : 12);
+    font_size_spinbox->setSuffix(" pt");
+    toolbar->addWidget(font_size_spinbox);
+
+    connect(font_size_spinbox, &QSpinBox::valueChanged, this, [this](int size) {
+        change_font_size(size);
+    });
+}
+
+void main_window::change_font_size(int size)
+{
+    QTextCursor cursor = editor->textCursor();
+    if (cursor.hasSelection()) {
+        QTextCharFormat fmt;
+        fmt.setFontPointSize(size);
+        cursor.mergeCharFormat(fmt);
+    } else {
+        QFont font = editor->font();
+        font.setPointSize(size);
+        editor->setFont(font);
     }
 }

@@ -1,5 +1,6 @@
 #ifndef MAIN_WINDOW_H
 #define MAIN_WINDOW_H
+#include <QSpinBox>
 
 #include "text_transform.h"
 
@@ -47,6 +48,10 @@ private:
     void show_word_frequency();
     void check_spelling();
 	void toggle_theme();
+    void setup_font_size_toolbar();
+    void change_font_size(int size);
+
+    QSpinBox* font_size_spinbox { nullptr };
 
     QTextEdit* editor { nullptr };
     QString current_file;
