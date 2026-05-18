@@ -45,6 +45,7 @@ private:
     void replace_all(const QString& term, const QString& replacement,
         QTextDocument::FindFlags flags = QTextDocument::FindFlags()) const;
 
+
     void show_word_frequency();
     void check_spelling();
 	void toggle_theme();
